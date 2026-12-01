@@ -1,0 +1,269 @@
+/* General Page Layout & Colors */
+body {
+    background-color: #121212;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+h2 {
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+h3 {
+    color: #00bcff;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+p.subtitle {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+p.no-data {
+    text-align: center;
+    color: #888;
+}
+
+/* Flash Messages */
+.flash-msg {
+    font-weight: bold;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: #252525;
+    border-radius: 4px;
+}
+
+.flash-msg.success { color: #4CAF50; border-left: 4px solid #4CAF50; }
+.flash-msg.warning { color: #ff9800; border-left: 4px solid #ff9800; }
+.flash-msg.danger, .flash-msg.error { color: #ff4d4d; border-left: 4px solid #ff4d4d; }
+
+/* Card Containers & Form Boxes */
+.card-box {
+    background-color: #252525;
+    padding: 24px;
+    border-radius: 6px;
+    margin-bottom: 30px;
+    box-sizing: border-box;
+}
+
+/* Centered Form Containers (For Login & Terminal Check-in) */
+.form-card-centered {
+    max-width: 480px;
+    margin: 30px auto;
+}
+
+.form-desc {
+    color: #aaa;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.stacked-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.form-label {
+    display: block;
+    color: #ccc;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Force White Icons on Date/Time Picker Buttons */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(100%);
+    cursor: pointer;
+}
+
+/* Standalone Input Full Width */
+.input-full {
+    width: 100% !important;
+    height: 42px !important;
+    background-color: #1e1e1e !important;
+    color: #fff !important;
+    border: 1px solid #444 !important;
+    border-radius: 4px !important;
+    padding: 0 12px !important;
+    font-size: 14px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+}
+
+.input-full:focus {
+    border-color: #00bcff !important;
+    outline: none;
+}
+
+/* Inline Header Forms (Add Slot & RFID Registration) */
+.form-inline {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-wrap: nowrap !important;
+    width: 100%;
+}
+
+.form-inline input {
+    background-color: #1e1e1e;
+    color: #fff;
+    border: 1px solid #444;
+    padding: 8px 12px;
+    border-radius: 4px;
+    box-sizing: border-box;
+    height: 38px;
+    margin: 0;
+}
+
+.form-inline input[type="text"] { flex: 1; min-width: 150px; }
+.form-inline input[type="date"] { width: 160px; flex: none; }
+.form-inline input[type="time"] { width: 130px; flex: none; }
+.form-inline input.input-cap  { width: 90px; flex: none; }
+.form-inline input.input-student-id { width: 180px; flex: none; }
+
+/* Global Buttons */
+.btn {
+    background-color: #00bcff;
+    color: #fff;
+    border: none;
+    padding: 0 15px;
+    height: 38px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.btn:hover { background-color: #009cd6; }
+
+.btn-full {
+    width: 100% !important;
+    height: 42px !important;
+    font-size: 15px !important;
+    margin-top: 5px;
+}
+
+.btn-reg { width: 160px; flex: none; }
+.btn-auto { width: auto; flex: none; }
+
+.btn-danger {
+    background: #b71c1c;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Base Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 35px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+    vertical-align: middle;
+}
+
+th { color: #00bcff; }
+
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+.inline-form { display: inline-block; margin: 0; }
+.highlight-rfid { color: #00bcff; font-family: monospace; }
+.highlight-studentid { color: #ff9800; }
+
+/* Slots Table Specific Inputs & Side-by-Side Action Buttons */
+.slots-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.slots-table td {
+    padding: 10px 8px;
+    vertical-align: middle;
+}
+
+.table-input-date,
+.table-input-time,
+.table-input-cap {
+    background-color: #1e1e1e !important;
+    color: #fff !important;
+    border: 1px solid #444 !important;
+    border-radius: 4px !important;
+    padding: 6px 10px !important;
+    font-size: 13px !important;
+    height: 36px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+}
+
+.table-input-date { width: 100%; max-width: 160px; }
+.table-input-time { width: 100%; max-width: 130px; }
+.table-input-cap  { width: 100%; max-width: 80px; }
+
+.slot-actions {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+    white-space: nowrap !important;
+}
+
+.btn-save {
+    background-color: #00695c;
+    color: #fff;
+    border: none;
+    padding: 0 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    height: 36px;
+    line-height: 36px;
+    box-sizing: border-box;
+}
+
+.btn-save:hover { background-color: #004d40; }
+
+.btn-delete-sm {
+    background-color: #b71c1c;
+    color: #fff;
+    border: none;
+    padding: 0 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    height: 36px;
+    line-height: 36px;
+    box-sizing: border-box;
+}
+
+.btn-delete-sm:hover { background-color: #8e0000; }

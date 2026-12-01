@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>RFID Check-in Terminal</h2>
+<p class="subtitle">Scan your RFID card to check into your assigned PC workstation.</p>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <p class="flash-msg {{ category }}">
+        {{ message }}
+      </p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="card-box form-card-centered">
+    <h3>RFID Check-in</h3>
+    <p class="form-desc">Scan your card.</p>
+    
+    <form action="{{ url_for('checkin') }}" method="POST" class="stacked-form">
+        <div class="form-group">
+            <input type="text" name="rfid_id" placeholder="Enter RFID ID" required autofocus class="input-full">
+        </div>
+        <button type="submit" class="btn btn-full">Check In</button>
+    </form>
+</div>
+{% endblock %}

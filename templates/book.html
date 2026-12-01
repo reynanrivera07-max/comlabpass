@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Book Lab Session</h2>
+<p class="subtitle">Select an available lab slot to reserve your PC.</p>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <p class="flash-msg {{ category }}">
+        {{ message }}
+      </p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+
+<h3>Available Lab Slots</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Capacity</th>
+            <th>Booked</th>
+            <th class="text-right">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in slots %}
+        <tr>
+            <td><strong>{{ s.session_date }}</strong></td>
+            <td>{{ s.start_time }}</td>
+            <td>{{ s.end_time }}</td>
+            <td>{{ s.capacity }}</td>
+            <td><strong>{{ s.booked_count }} / {{ s.capacity }}</strong></td>
+            <td class="text-right">
+                {% if s.booked_count < s.capacity %}
+                <form action="{{ url_for('book_slot') }}" method="POST" class="inline-form">
+                    <input type="hidden" name="slot_id" value="{{ s.slot_id }}">
+                    <button type="submit" class="btn btn-save">Book Session</button>
+                </form>
+                {% else %}
+                <span style="color: #ff4d4d; font-size: 12px; font-weight: bold;">Session Full</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6" class="no-data">No lab slots available for booking.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+<h3>Registered Students ({{ users|length }})</h3>
+<table>
+    <thead>
+        <tr>
+            <th>PC #</th>
+            <th>Student ID</th>
+            <th>Student Name</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for u in users %}
+        <tr>
+            <td><strong>PC #{{ u.pc_number }}</strong></td>
+            <td><strong class="highlight-studentid">{{ u.student_id or 'N/A' }}</strong></td>
+            <td><strong>{{ u.name }}</strong></td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3" class="no-data">No registered students found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<p class="subtitle">Manage RFID Registrations & View Session Logs.</p>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <p class="flash-msg {{ category }}">
+        {{ message }}
+      </p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="card-box">
+    <h3>Register RFID Card</h3>
+    <form action="{{ url_for('register_rfid') }}" method="POST" class="form-inline">
+        <input type="text" name="student_id" class="input-student-id" placeholder="Student ID (e.g. 251-0104)" required pattern="\d{3}-\d{4}" title="Format: 3 digits, hyphen, 4 digits (e.g., 251-0104)">
+        <input type="text" name="name" placeholder="Student Name" required>
+        <input type="text" name="rfid_id" placeholder="Scan or Enter RFID Tag ID" required>
+        <button type="submit" class="btn btn-reg">Register Card</button>
+    </form>
+</div>
+
+
+<h3>Registered RFID Cards ({{ registered_users|length }})</h3>
+<table>
+    <thead>
+        <tr>
+            <th>PC #</th>
+            <th>Student ID</th>
+            <th>Student Name</th>
+            <th>RFID ID</th>
+            <th class="text-right">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for u in registered_users %}
+        <tr>
+            <td><strong>PC #{{ u.pc_number }}</strong></td>
+            <td><strong class="highlight-studentid">{{ u.student_id or 'N/A' }}</strong></td>
+            <td><strong>{{ u.name }}</strong></td>
+            <td class="highlight-rfid">{{ u.rfid_id }}</td>
+            <td class="text-right">
+                <form action="{{ url_for('delete_user', user_id=u.user_id) }}" method="POST" onsubmit="return confirm('Remove student {{ u.name }}?');" class="inline-form">
+                    <button type="submit" class="btn-danger">Remove</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5" class="no-data">No registered RFID cards yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+<h3>Recent Check-in Logs</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Assigned PC</th>
+            <th>RFID ID</th>
+            <th>Student Name</th>
+            <th>Check-in Time</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log in logs %}
+        <tr>
+            <td><strong>{% if log.pc_number != 'N/A' %}PC #{{ log.pc_number }}{% else %}N/A{% endif %}</strong></td>
+            <td>{{ log.rfid_id }}</td>
+            <td><strong>{{ log.name }}</strong></td>
+            <td>{{ log.checkin_time }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4" class="text-center">No logs found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{# Slot Management Section #}
+<h3>Manage Lab Slots (Set of Time)</h3>
+
+
+<div class="card-box">
+    <form action="{{ url_for('add_slot') }}" method="POST" class="form-inline">
+        <input type="date" name="session_date" required>
+        <input type="time" name="start_time" required>
+        <input type="time" name="end_time" required>
+        <input type="number" name="capacity" min="1" required placeholder="Capacity" class="input-cap">
+        <button type="submit" class="btn btn-auto">Add Slot</button>
+    </form>
+</div>
+
+
+<table class="slots-table">
+    <thead>
+        <tr>
+            <th style="width: 25%;">Date</th>
+            <th style="width: 20%;">Start Time</th>
+            <th style="width: 20%;">End Time</th>
+            <th style="width: 15%;">Capacity</th>
+            <th class="text-right" style="width: 20%;">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in slots %}
+        <tr>
+            <form action="{{ url_for('update_slot', slot_id=s.slot_id) }}" method="POST">
+                <td>
+                    <input type="date" name="session_date" value="{{ s.session_date }}" required class="table-input-date">
+                </td>
+                <td>
+                    <input type="time" name="start_time" value="{{ s.start_time }}" required class="table-input-time">
+                </td>
+                <td>
+                    <input type="time" name="end_time" value="{{ s.end_time }}" required class="table-input-time">
+                </td>
+                <td>
+                    <input type="number" name="capacity" value="{{ s.capacity }}" min="1" required class="table-input-cap">
+                </td>
+                <td class="text-right">
+                    <div class="slot-actions">
+                        <button type="submit" class="btn-save">Save</button>
+            </form>
+                        <form action="{{ url_for('delete_slot', slot_id=s.slot_id) }}" method="POST" onsubmit="return confirm('Delete slot?');" class="inline-form">
+                            <button type="submit" class="btn-delete-sm">Delete</button>
+                        </form>
+                    </div>
+                </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="no-data">No lab slots defined.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
